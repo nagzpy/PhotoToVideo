@@ -7,7 +7,7 @@ import time
 
 register_heif_opener()
 
-validExtensions = ["jpg", "jpeg", "heic"]
+validExtensions = ["jpg", "jpeg", "heic", "png"]
 
 def makeVideo(inputDir, saveDir, fileName, duration):
     imgList = []

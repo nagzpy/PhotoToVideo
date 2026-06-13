@@ -35,10 +35,13 @@ def selectFolderDest():
 
 def createVideo():
     if sourcePath.get() != "Selected source will appear here" and destPath.get() != "Selected destination will appear here" and chosenFileName.get() != "" and chosenTime.get() != "":
-        makeVideo(inputDir=sourcePath.get(), saveDir=destPath.get(), fileName=chosenFileName.get(), duration=float(chosenTime.get()))
-        global finished
-        finished = True
-    
+        try:  
+            makeVideo(inputDir=sourcePath.get(), saveDir=destPath.get(), fileName=chosenFileName.get(), duration=float(chosenTime.get()))
+            global finished
+            finished = True
+        except Exception as e:
+            print(e)
+            
     if finished == True:
         messagebox.showinfo("Photo to Video", "The video has been created")
         finished = False
